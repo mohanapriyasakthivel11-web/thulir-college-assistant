@@ -5,7 +5,7 @@ import pandas as pd
 
 from app.core.chunker import chunk_pages
 from app.core.pdf_reader import extract_pages
-from app.core.search import search_chunks
+from app.core.search import weighted_search
 
 
 def evaluate_retrieval(pdf_path, questions_csv, chunk_size=80, overlap=15, top_k=3):
@@ -16,7 +16,7 @@ def evaluate_retrieval(pdf_path, questions_csv, chunk_size=80, overlap=15, top_k
 
     rows = []
     for _, row in questions.iterrows():
-        results = search_chunks(row["question"], chunks, top_k=top_k)
+        results = weighted_search(row["question"], chunks, top_k=top_k)
         found_pages = [r["page_number"] for r in results]
         rows.append({
             "question": row["question"],

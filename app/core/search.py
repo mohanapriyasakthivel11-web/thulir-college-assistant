@@ -23,6 +23,42 @@ def score_chunk(question_words, chunk_text):
     chunk_words = set(tokenize(chunk_text))
     return sum(1 for word in set(question_words) if word in chunk_words)
 
+import math
+from collections import Counter
+
+
+def build_word_weights(chunks):
+    """Return a dict mapping each word to a rarity weight across all chunks."""
+    total = len(chunks)
+    doc_freq = Counter()
+    for chunk in chunks:
+        doc_freq.update(set(tokenize(chunk["text"])))
+    return {word: math.log(total / (1 + df)) for word, df in doc_freq.items()}
+def weighted_search(question, chunks, top_k=3, min_score=0.0):
+    """Rank chunks by the rarity weights of matching question words, one result per page."""
+    weights = build_word_weights(chunks)
+    question_words = set(tokenize(question))
+    if not question_words or not chunks:
+        return []
+
+    scored = []
+    for chunk in chunks:
+        chunk_words = set(tokenize(chunk["text"]))
+        score = sum(weights.get(w, 0) for w in question_words if w in chunk_words)
+        scored.append((score, chunk))
+
+    scored.sort(key=lambda item: item[0], reverse=True)
+
+    results, seen_pages = [], set()
+    for score, chunk in scored:
+        if score <= min_score or chunk["page_number"] in seen_pages:
+            continue
+        seen_pages.add(chunk["page_number"])
+        results.append({**chunk, "score": round(score, 2)})
+        if len(results) == top_k:
+            break
+    return results
+
 
 def search_chunks(question, chunks, top_k=3, min_score=1):
     """Return up to top_k chunks with at least min_score matches, best first."""

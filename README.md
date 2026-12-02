@@ -14,3 +14,14 @@ Early setup. The project structure and environment are in place. Document readin
    `.\.venv\Scripts\Activate.ps1`
 3. Install the dependencies (once `requirements.txt` has entries):
    `pip install -r requirements.txt`
+
+   ## Retrieval evaluation
+
+Evaluated on 6 questions against *The Joy of Computing using Python* (NPTEL, IIT Ropar), with the expected page verified by reading each page.
+
+| Stage | Chunk size / overlap | Hit rate |
+|---|---|---|
+| Day 5 baseline (keyword search) | 80 / 15 | 4 of 6 (67%) |
+| Day 5 baseline (keyword search) | 40 / 10 | 2 of 6 (33%) |
+| Day 6 (rarity weighting) | 80 / 15 | 5 of 6 (83%) |
+| Day 6 (rarity weighting) | 40 / 10 | 3 of 6 (50%) |
