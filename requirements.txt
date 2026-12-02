@@ -13,3 +13,5 @@ uvicorn==0.55.0
 httpx2==2.17.0
 python-multipart==0.0.34
 uvicorn==0.55.0
+requests==2.34.2
+streamlit==1.68.0
