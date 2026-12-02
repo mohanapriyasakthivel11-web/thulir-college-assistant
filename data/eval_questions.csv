@@ -1,3 +1,7 @@
 question,expected_page
-What is a variable in Python?,26
-What does the if else condition?,66
+"What is a variable in Python?",26
+"How does the Python if condition use the == operator to check whether the user's input is 1, 2, or 3 and execute the corresponding print() statement?",66
+"Why does Python require a colon (:) after an if statement and proper indentation for the code inside the if block?",68
+"How does the ages.sort() function in Python sort a list of ages, and how does sorting help identify the minimum and maximum ages for data analysis?",84
+"What social computing technique involves asking a large group of people on Facebook to help solve a problem, such as identifying a Hindi song using clues?",96
+"How does Python use nested for loops and the append() function to initialize an n × n matrix with zeros before generating a magic square?",134
