@@ -5,3 +5,4 @@ __pycache__/
 data/raw/
 Document_files/
 *.docx
+data/sample_docs/*.pdf
