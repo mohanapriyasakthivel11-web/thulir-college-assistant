@@ -1,6 +1,11 @@
 # app/api/main.py
 # HTTP endpoints for the college assistant.
+import tempfile
+from pathlib import Path
 
+from fastapi import File, UploadFile
+
+from app.services.ingest import ingest_pdf
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
@@ -39,3 +44,26 @@ def ask(body: QuestionIn):
     results = weighted_search(body.question, chunks, top_k=body.top_k)
     answer = answer_question(body.question, results)
     return {"question": body.question, "answer": answer, "sources": results}
+@app.post("/documents/upload")
+async def upload(file: UploadFile = File(...), source_url: str | None = None):
+    """Accept a PDF, store its chunks in PostgreSQL, and report how many were saved."""
+    if not file.filename or not file.filename.lower().endswith(".pdf"):
+        raise HTTPException(status_code=400, detail="Only PDF files are accepted.")
+
+    contents = await file.read()
+    if not contents.startswith(b"%PDF"):
+        raise HTTPException(status_code=400, detail="File is not a valid PDF.")
+
+    filename = Path(file.filename).name
+    with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
+        tmp.write(contents)
+        tmp_path = tmp.name
+
+    try:
+        chunk_count = ingest_pdf(tmp_path, filename, source_url)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Could not process PDF: {exc}")
+    finally:
+        Path(tmp_path).unlink(missing_ok=True)
+
+    return {"filename": filename, "chunks_saved": chunk_count}

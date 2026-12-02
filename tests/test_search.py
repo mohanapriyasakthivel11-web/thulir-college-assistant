@@ -52,3 +52,12 @@ def test_weighted_search_returns_one_result_per_page():
     results = weighted_search("magic square", chunks)
     pages = [r["page_number"] for r in results]
     assert pages == [1]
+
+
+def test_two_chunk_document_still_matches():
+    chunks = [
+        {"page_number": 1, "text": "exam fee notice"},
+        {"page_number": 2, "text": "attendance note rule"},
+    ]
+    results = weighted_search("attendance note", chunks)
+    assert results[0]["page_number"] == 2

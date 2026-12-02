@@ -1,7 +1,9 @@
 # app/core/search.py
 # Ranks text chunks by how many meaningful question words they contain.
 
+import math
 import re
+from collections import Counter
 
 import numpy as np
 import pandas as pd
@@ -23,17 +25,16 @@ def score_chunk(question_words, chunk_text):
     chunk_words = set(tokenize(chunk_text))
     return sum(1 for word in set(question_words) if word in chunk_words)
 
-import math
-from collections import Counter
-
 
 def build_word_weights(chunks):
-    """Return a dict mapping each word to a rarity weight across all chunks."""
+    """Return a rarity weight for each word. Every weight is above zero, so small documents still match."""
     total = len(chunks)
     doc_freq = Counter()
     for chunk in chunks:
         doc_freq.update(set(tokenize(chunk["text"])))
-    return {word: math.log(total / (1 + df)) for word, df in doc_freq.items()}
+    return {word: math.log((1 + total) / (1 + df)) + 1 for word, df in doc_freq.items()}
+
+
 def weighted_search(question, chunks, top_k=3, min_score=0.0):
     """Rank chunks by the rarity weights of matching question words, one result per page."""
     weights = build_word_weights(chunks)
