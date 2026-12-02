@@ -20,9 +20,11 @@ def build_prompt(question, results):
 
     return (
         "You answer questions about college documents.\n"
-        "Use ONLY the sources below. If the sources do not contain the answer, "
-        f"reply exactly: {NOT_FOUND_MESSAGE}\n"
-        "Cite the source number you used, like [1].\n\n"
+        "Rules:\n"
+        "1. Use ONLY the sources below. Do not use outside knowledge.\n"
+        "2. If the sources clearly answer the question, give a short answer and cite the source, like [1].\n"
+        "3. If the sources do not clearly answer the question, reply with exactly this sentence and nothing else: "
+        f"{NOT_FOUND_MESSAGE}\n\n"
         f"Sources:\n{source_text}\n\n"
         f"Question: {question}\n"
         "Answer:"
