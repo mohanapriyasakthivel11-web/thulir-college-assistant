@@ -3,7 +3,7 @@
 
 import tempfile
 from pathlib import Path
-
+from app.core.summarize import summarize
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel
 
@@ -83,3 +83,28 @@ def analytics():
 def unanswered():
     """List unanswered questions with how often each was asked."""
     return summarize_questions(all_questions())["top_unanswered"]
+
+class SummaryIn(BaseModel):
+    filename: str
+    start_page: int = 1
+    end_page: int = 10
+    mode: str = "short"
+
+
+@app.post("/summaries")
+def create_summary(body: SummaryIn):
+    """Summarise a page range of one document, citing the pages used."""
+    if body.start_page < 1 or body.end_page < body.start_page:
+        raise HTTPException(status_code=400, detail="Invalid page range.")
+    if body.end_page - body.start_page + 1 > 40:
+        raise HTTPException(status_code=400, detail="Choose 40 pages or fewer.")
+
+    chunks = [
+        c for c in load_chunks(body.filename)
+        if body.start_page <= c["page_number"] <= body.end_page
+    ]
+    try:
+        result = summarize(chunks, body.mode)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    return {"filename": body.filename, **result}
