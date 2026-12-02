@@ -9,7 +9,7 @@ from app.services.ingest import ingest_pdf
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from app.core.answer import answer_question
+from app.core.answer import build_response
 from app.core.search import weighted_search
 from app.services.query import list_documents, load_chunks
 
@@ -42,8 +42,8 @@ def ask(body: QuestionIn):
 
     chunks = load_chunks(body.filename)
     results = weighted_search(body.question, chunks, top_k=body.top_k)
-    answer = answer_question(body.question, results)
-    return {"question": body.question, "answer": answer, "sources": results}
+    response = build_response(body.question, results)
+    return {"question": body.question, **response, "sources": results}
 @app.post("/documents/upload")
 async def upload(file: UploadFile = File(...), source_url: str | None = None):
     """Accept a PDF, store its chunks in PostgreSQL, and report how many were saved."""

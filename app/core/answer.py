@@ -2,6 +2,7 @@
 # Builds a grounded prompt from retrieved chunks and asks the AI model for an answer.
 
 import os
+import re
 
 from dotenv import load_dotenv
 from google import genai
@@ -46,3 +47,33 @@ def answer_question(question, results):
         contents=build_prompt(question, results),
     )
     return response.text.strip()
+
+CITATION_PATTERN = re.compile(r"\[(\d+)\]")
+
+
+def build_response(question, results):
+    """Return a structured answer: found flag, answer text, and citations mapped to pages."""
+    not_found = {"answer": NOT_FOUND_MESSAGE, "found": False, "citations": []}
+    if not results:
+        return not_found
+
+    raw = answer_question(question, results)
+    if raw.strip() == NOT_FOUND_MESSAGE:
+        return not_found
+
+    cited = sorted({int(n) for n in CITATION_PATTERN.findall(raw)})
+    citations = [
+        {
+            "source_number": n,
+            "filename": results[n - 1].get("filename"),
+            "page_number": results[n - 1]["page_number"],
+        }
+        for n in cited
+        if 1 <= n <= len(results)
+    ]
+
+    # An answer with no valid citation can't be checked, so don't trust it.
+    if not citations:
+        return not_found
+
+    return {"answer": raw, "found": True, "citations": citations}
