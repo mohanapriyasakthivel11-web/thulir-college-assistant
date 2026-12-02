@@ -14,3 +14,11 @@ CREATE TABLE IF NOT EXISTS chunks (
     page_number INTEGER NOT NULL,
     text TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS questions (
+    id SERIAL PRIMARY KEY,
+    question TEXT NOT NULL,
+    found BOOLEAN NOT NULL,
+    filename TEXT,
+    asked_at TIMESTAMP DEFAULT NOW()
+);

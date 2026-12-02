@@ -28,3 +28,20 @@ def load_chunks(filename=None):
     with get_engine().connect() as conn:
         rows = conn.execute(text(sql), params).mappings().all()
     return [dict(row) for row in rows]
+
+def log_question(question, found, filename=None):
+    """Save one student question and whether the documents answered it."""
+    with get_engine().begin() as conn:
+        conn.execute(
+            text("INSERT INTO questions (question, found, filename) VALUES (:q, :f, :n)"),
+            {"q": question, "f": found, "n": filename},
+        )
+
+
+def all_questions():
+    """Return every logged question, oldest first."""
+    with get_engine().connect() as conn:
+        rows = conn.execute(
+            text("SELECT question, found, filename, asked_at FROM questions ORDER BY asked_at")
+        ).mappings().all()
+    return [dict(row) for row in rows]
