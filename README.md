@@ -27,3 +27,5 @@ Evaluated on 6 questions against *The Joy of Computing using Python* (NPTEL, IIT
 | Day 6 (rarity weighting) | 40 / 10 | 3 of 6 (50%) |
 
 The evaluation uses *The Joy of Computing using Python* (NPTEL, IIT Ropar). The PDF is not stored in this repository. Download it from the source listed in `data/sample_docs/SOURCES.md` and place it at `data/sample_docs/nptel_book.pdf`.
+## known linitations
+- Answers can be "not found" when the explanation is split across chunk boundaries, because the assistant refuses rather than guesses.
