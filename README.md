@@ -76,3 +76,5 @@ Six to eleven questions is a small sample. Treat these numbers as a first measur
 ## Data sources
 
 See `data/sample_docs/SOURCES.md`. Third-party PDFs are not stored in this repository.
+
+- **Notice tracker:** demonstrated only on a local test file. Monitoring a real notice page needs a permission-checked source and no more than one request per day.
