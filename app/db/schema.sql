@@ -22,3 +22,9 @@ CREATE TABLE IF NOT EXISTS questions (
     filename TEXT,
     asked_at TIMESTAMP DEFAULT NOW()
 );
+CREATE TABLE IF NOT EXISTS page_checks (
+    id SERIAL PRIMARY KEY,
+    url TEXT NOT NULL,
+    content_hash TEXT NOT NULL,
+    checked_at TIMESTAMP DEFAULT NOW()
+);
