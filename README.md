@@ -81,4 +81,20 @@ See `data/sample_docs/SOURCES.md`. Third-party PDFs are not stored in this repos
 Duplicate documents: uploading the same filename replaces the old copy and its chunks.
 Environment: DATABASE_URL and GEMINI_API_KEY must be set in .env before the backend starts.
 Notice tracker scope: demonstrated only on a local test file. Real monitoring needs a permission-checked source and no more than one request per day.
-Temp storage: uploads use the system temp folder, so a full drive makes uploads fail.
+Temp storage: uploads use the system temp folder, so a full drive makes uploads fail
+
+1. Demo questions and results (under a "Demo" heading):
+
+"How many courses can be in one semester?" → cited answer, siet_regulations_2021_ug.pdf
+"Information Technology credits for regular programme" → "165 to 170", cited
+"What is the minimum number of credits for Information Technology" → not found, a known retrieval miss
+"What is the attendance note?" (with test_notice.pdf) → cited answer
+"What is the attendance value?" → not found, correctly, because the notice has no value
+
+2. Known limitations (add these to the existing list):
+
+Keyword search can miss a table row when the question doesn't use its exact terms.
+Searching "All documents" at once can rank a large document above a small one, so select a document first.
+Page numbers come from the PDF text extraction. Check them in a viewer before relying on a citation, since numbering can differ.
+Only the documents actually uploaded are searched. The assistant has no knowledge of hostel, leave, or staff rules unless those documents are added.
+The C: drive was short of space during uploads, so temporary files are written to D:. Document this as a setup step.
