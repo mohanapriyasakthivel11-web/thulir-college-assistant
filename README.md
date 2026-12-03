@@ -78,3 +78,7 @@ Six to eleven questions is a small sample. Treat these numbers as a first measur
 See `data/sample_docs/SOURCES.md`. Third-party PDFs are not stored in this repository.
 
 - **Notice tracker:** demonstrated only on a local test file. Monitoring a real notice page needs a permission-checked source and no more than one request per day.
+Duplicate documents: uploading the same filename replaces the old copy and its chunks.
+Environment: DATABASE_URL and GEMINI_API_KEY must be set in .env before the backend starts.
+Notice tracker scope: demonstrated only on a local test file. Real monitoring needs a permission-checked source and no more than one request per day.
+Temp storage: uploads use the system temp folder, so a full drive makes uploads fail.
