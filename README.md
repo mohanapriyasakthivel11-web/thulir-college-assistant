@@ -39,16 +39,29 @@ Streamlit (student and admin pages)
 
 ## Evaluation
 
-Measured on 6 hand-checked questions from *The Joy of Computing using Python* (NPTEL, IIT Ropar). The expected page for each question was verified by reading it.
+Retrieval was measured on hand-checked questions from *The Joy of Computing using Python* (NPTEL, IIT Ropar). For every question, the expected page was confirmed by reading that page in the book.
 
-| Stage | Chunk size / overlap | Hit rate |
+**Keyword search, 80-word chunks with 15-word overlap**
+
+| Method | Questions | Hit rate |
 |---|---|---|
-| Keyword count search | 80 / 15 | 4 of 6 (67%) |
-| Keyword count search | 40 / 10 | 2 of 6 (33%) |
-| Rarity weighting | 80 / 15 | 5 of 6 (83%) |
-| Rarity weighting | 40 / 10 | 3 of 6 (50%) |
+| Keyword count | 6 | 67% (4 of 6) |
+| Keyword count with rarity weighting | 6 | 83% (5 of 6) |
+| Keyword count with rarity weighting | 11 | 82% (9 of 11) |
 
-Six questions is a small sample. Treat these numbers as a first measurement, not proof of accuracy.
+**Semantic search (multilingual MiniLM embeddings), same 80-word chunks, same 11 questions**
+
+| Method | Questions | Hit rate |
+|---|---|---|
+| Embedding similarity | 11 | 73% (8 of 11) |
+
+On this book and these questions, rarity-weighted keyword search scored higher than embedding similarity. The embedding model matched broad topics (such as dates or games) but missed specific wording, while keyword weighting used the rare terms in each question. The sample is small, so this is a measured result for this project, not a general claim about the two methods.
+
+The 6-question rows and the 11-question rows use different question sets, so compare methods only within the same set.
+
+Retrieval is currently keyword-based, with rarity weighting as the default. Embedding search is implemented in `app/core/semantic.py` and is available for further testing.
+
+Six to eleven questions is a small sample. Treat these numbers as a first measurement, not proof of accuracy.
 
 ## Known limitations
 
