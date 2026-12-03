@@ -60,3 +60,13 @@ def check_for_change(url, fetcher=fetch_page):
         "changed": previous is not None and previous != content_hash,
         "content_hash": content_hash,
     }
+def latest_check(url):
+    """Return the most recent saved check for this URL, or None."""
+    with get_engine().connect() as conn:
+        row = conn.execute(
+            text("SELECT content_hash, checked_at FROM page_checks WHERE url = :u ORDER BY id DESC LIMIT 1"),
+            {"u": url},
+        ).first()
+    if row is None:
+        return None
+    return {"content_hash": row[0], "checked_at": str(row[1])}

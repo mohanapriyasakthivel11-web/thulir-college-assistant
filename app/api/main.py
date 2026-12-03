@@ -7,11 +7,13 @@ from app.core.summarize import summarize
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel
 
+
 from app.core.answer import build_response
 from app.core.search import weighted_search
 from app.services.analytics import summarize_questions
 from app.services.ingest import ingest_pdf
 from app.services.query import all_questions, list_documents, load_chunks, log_question
+from app.services.notice_tracker import check_for_change, latest_check
 
 
 app = FastAPI(title="Thulir College Assistant")
@@ -108,3 +110,20 @@ def create_summary(body: SummaryIn):
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
     return {"filename": body.filename, **result}
+
+TRACKED_URL = "http://127.0.0.1:8001/circular.html"
+
+
+@app.post("/notices/check")
+def run_notice_check():
+    """Fetch the tracked page, compare it with the last check, and save this check."""
+    try:
+        return check_for_change(TRACKED_URL)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Could not check page: {exc}")
+
+
+@app.get("/notices/status")
+def notice_status():
+    """Return the tracked URL and its most recent saved check."""
+    return {"url": TRACKED_URL, "last_check": latest_check(TRACKED_URL)}

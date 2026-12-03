@@ -38,3 +38,21 @@ col2.metric("Answered from documents", f"{summary['found_rate']:.0%}")
 st.header("Unanswered questions")
 st.caption("Add documents that cover these topics.")
 st.dataframe(summary["top_unanswered"])
+st.header("Notice tracker")
+st.caption("Checks one local test page. Real notice pages need a permission-checked source.")
+
+status = requests.get(f"{API_URL}/notices/status", timeout=10).json()
+st.write(f"Tracked page: {status['url']}")
+if status["last_check"]:
+    st.write(f"Last check: {status['last_check']['checked_at']}")
+else:
+    st.write("Last check: never run")
+
+if st.button("Run check now"):
+    result = requests.post(f"{API_URL}/notices/check", timeout=30).json()
+    if result.get("first_check"):
+        st.info("First check saved. Edit the page and run again to see a change.")
+    elif result.get("changed"):
+        st.warning("The page has changed since the last check.")
+    else:
+        st.success("No change since the last check.")
