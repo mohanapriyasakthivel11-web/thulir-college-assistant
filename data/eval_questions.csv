@@ -5,3 +5,8 @@ question,expected_page
 "How does the ages.sort() function in Python sort a list of ages, and how does sorting help identify the minimum and maximum ages for data analysis?",84
 "What social computing technique involves asking a large group of people on Facebook to help solve a problem, such as identifying a Hindi song using clues?",96
 "How does Python use nested for loops and the append() function to initialize an n × n matrix with zeros before generating a magic square?",134
+"In the word-shuffling game, what does the first player do with the word?",110
+"How does the program choose the range of days when it generates a random birth date?",152
+"Given an integer n, how should we display the row and column positions of an n × n table in spiral order?",270
+"What are the two elements used in a Python dictionary?",180
+"What string does the lecture use to substitute the letters in the substitution cipher?",222
